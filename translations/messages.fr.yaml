@@ -1,0 +1,36 @@
+nav:
+    login: "Connexion"
+    register: "Inscription"
+    logout: "Déconnexion"
+
+common:
+    close: "Fermer"
+
+form:
+    email: "Adresse e-mail"
+    password: "Mot de passe"
+    password_confirm: "Confirmer le mot de passe"
+    prenom: "Prénom"
+    nom: "Nom"
+
+login:
+    title: "Connexion"
+    remember_me: "Se souvenir de moi"
+    submit: "Se connecter"
+    no_account: "Pas encore de compte ?"
+
+register:
+    title: "Créer un compte"
+    submit: "S'inscrire"
+    has_account: "Déjà inscrit ?"
+
+flash:
+    registered: "Votre compte a été créé. Vous pouvez maintenant vous connecter."
+
+home:
+    title: "Accueil"
+    welcome: "Bienvenue, %name%"
+    intro: "Page provisoire : elle sera remplacée par le tableau de bord en Phase 8."
+    roles_title: "Vos accès"
+    granted: "Accès accordé"
+    denied: "Accès refusé"

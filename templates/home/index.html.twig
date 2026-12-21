@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'home.title'|trans }} - TicketFlow{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <h1 class="h3">{{ 'home.welcome'|trans({'%name%': app.user.fullName}) }}</h1>
+    <p class="text-muted">{{ 'home.intro'|trans }}</p>
+
+    <h2 class="h5 mt-4">{{ 'home.roles_title'|trans }}</h2>
+    <ul class="list-group">
+        {% for role in ['ROLE_USER', 'ROLE_AGENT', 'ROLE_ADMIN'] %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <code>{{ role }}</code>
+                {% if is_granted(role) %}
+                    <span class="badge text-bg-success">{{ 'home.granted'|trans }}</span>
+                {% else %}
+                    <span class="badge text-bg-secondary">{{ 'home.denied'|trans }}</span>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}
