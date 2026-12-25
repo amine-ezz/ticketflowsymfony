@@ -23,6 +23,7 @@
                     <label for="password" class="form-label">{{ 'form.password'|trans }}</label>
                     <input type="password" id="password" name="_password"
                            class="form-control" autocomplete="current-password" required>
+                           
                 </div>
 
                 <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
