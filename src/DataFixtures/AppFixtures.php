@@ -25,65 +25,6 @@ class AppFixtures extends Fixture
 
     private const TICKET_COUNT = 50;
 
-    /** [titre, description, nom de la catégorie] */
-    private const TICKET_TEMPLATES = [
-        ['Impossible de se connecter au Wi-Fi du campus', 'Depuis ce matin mon ordinateur ne parvient plus à se connecter au réseau Wi-Fi. Le message indique « Authentification échouée » alors que mon mot de passe est correct.', 'Réseau'],
-        ['Imprimante du couloir hors service', 'L’imprimante du deuxième étage affiche une erreur de bourrage papier alors qu’il n’y a aucun papier coincé. Plusieurs collègues sont concernés.', 'Matériel'],
-        ['Écran qui clignote par intermittence', 'Mon écran clignote plusieurs fois par heure, surtout quand je lance une visioconférence. J’ai déjà changé le câble sans effet.', 'Matériel'],
-        ['Demande d’installation de Visual Studio Code', 'J’ai besoin de Visual Studio Code et de Git sur mon poste pour mes travaux pratiques de développement web.', 'Logiciel'],
-        ['Mot de passe oublié sur la plateforme pédagogique', 'Je n’arrive plus à accéder à la plateforme de cours et la procédure de réinitialisation ne m’envoie aucun e-mail.', 'Accès & comptes'],
-        ['Boîte mail pleine, impossible de recevoir', 'Je reçois un message indiquant que ma boîte est saturée. Pouvez-vous augmenter mon quota ou m’aider à la nettoyer ?', 'Messagerie'],
-        ['Lenteur extrême du poste de travail', 'Mon ordinateur met plus de dix minutes à démarrer et les applications se figent régulièrement depuis la dernière mise à jour.', 'Matériel'],
-        ['Erreur au lancement de Microsoft Office', 'Word et Excel affichent « Le produit n’a pas pu être activé » à chaque ouverture, ce qui m’empêche de modifier mes documents.', 'Logiciel'],
-        ['Accès refusé au dossier partagé du service', 'Je n’ai plus accès au dossier partagé de mon équipe depuis hier. Mon collègue y accède normalement avec le même profil.', 'Accès & comptes'],
-        ['VPN qui se déconnecte toutes les dix minutes', 'En télétravail, la connexion VPN se coupe régulièrement et je dois me reconnecter manuellement, ce qui interrompt mes transferts de fichiers.', 'Réseau'],
-        ['Demande de création d’un compte stagiaire', 'Un stagiaire arrive lundi dans notre service. Merci de créer son compte et de lui donner accès aux outils de base.', 'Accès & comptes'],
-        ['Clavier avec plusieurs touches défectueuses', 'Les touches E et espace ne répondent qu’une fois sur deux. Je souhaiterais un clavier de remplacement.', 'Matériel'],
-        ['Les e-mails partent dans les courriers indésirables', 'Les messages que j’envoie à nos partenaires finissent dans leurs spams. Plusieurs d’entre eux me l’ont signalé cette semaine.', 'Messagerie'],
-        ['Mise à jour Windows bloquée à 30 %', 'La mise à jour est restée à 30 % pendant toute la nuit. J’ai peur d’éteindre l’ordinateur de force.', 'Logiciel'],
-        ['Projecteur de la salle B12 sans image', 'Le projecteur s’allume mais n’affiche aucune image, quel que soit l’ordinateur branché. J’ai un cours demain à huit heures.', 'Matériel'],
-        ['Connexion Ethernet instable au laboratoire', 'Les postes du laboratoire perdent la connexion filaire plusieurs fois par jour, ce qui coupe les sessions de travail des étudiants.', 'Réseau'],
-        ['Licence logicielle expirée', 'Le logiciel de modélisation que j’utilise indique que sa licence a expiré. Merci de la renouveler avant la fin de la semaine.', 'Logiciel'],
-        ['Calendrier partagé non synchronisé avec mon téléphone', 'Les réunions ajoutées sur l’ordinateur n’apparaissent plus sur mon téléphone depuis le changement de mot de passe.', 'Messagerie'],
-        ['Demande d’espace de stockage supplémentaire', 'Mon dossier personnel est plein à 98 %. Pourriez-vous augmenter mon espace pour le projet de fin d’année ?', 'Accès & comptes'],
-        ['Ventilateur de l’ordinateur portable très bruyant', 'Le ventilateur tourne à pleine vitesse en permanence et la machine chauffe, même quand je ne lance aucun programme.', 'Matériel'],
-        ['Site de l’intranet inaccessible', 'Depuis ce matin, la page de l’intranet affiche une erreur de connexion expirée. Le reste d’internet fonctionne normalement.', 'Réseau'],
-        ['Besoin d’un adaptateur HDMI pour une présentation', 'Je dois présenter mon projet jeudi et mon ordinateur n’a pas de sortie HDMI. Est-il possible d’emprunter un adaptateur ?', 'Autre'],
-        ['L’antivirus signale un fichier suspect', 'L’antivirus a placé en quarantaine un fichier téléchargé depuis le site d’un fournisseur. Puis-je l’ouvrir sans risque ?', 'Logiciel'],
-        ['Question sur la sauvegarde des données', 'Quelle est la procédure pour sauvegarder les fichiers de mon poste avant le changement de matériel prévu le mois prochain ?', 'Autre'],
-    ];
-
-    private const CATEGORIES = [
-        'Matériel' => 'Ordinateurs, écrans, imprimantes, projecteurs et périphériques.',
-        'Logiciel' => 'Installation, licences, mises à jour et erreurs applicatives.',
-        'Réseau' => 'Wi-Fi, connexion filaire, VPN et accès aux services internes.',
-        'Accès & comptes' => 'Création de comptes, mots de passe et droits d’accès.',
-        'Messagerie' => 'Boîtes mail, calendriers et synchronisation.',
-        'Autre' => 'Toute demande qui ne rentre pas dans les catégories précédentes.',
-    ];
-
-    private const USER_COMMENTS = [
-        'Merci de vous en occuper rapidement, cela me bloque dans mon travail.',
-        'Le problème est toujours présent ce matin.',
-        'J’ai essayé de redémarrer, sans effet.',
-        'Je peux vous recevoir à mon bureau cet après-midi si besoin.',
-        'Voici plus de détails : le souci apparaît surtout en fin de journée.',
-    ];
-
-    private const AGENT_COMMENTS = [
-        'Bonjour, j’ai bien pris en charge votre demande. Je reviens vers vous rapidement.',
-        'Pouvez-vous préciser depuis quand le problème est apparu ?',
-        'J’ai effectué un premier diagnostic, je poursuis les vérifications.',
-        'Une intervention à distance est prévue dans la journée.',
-        'Une pièce a été commandée, livraison attendue sous 48 heures.',
-    ];
-
-    private const AGENT_RESOLUTIONS = [
-        'Le problème est corrigé. N’hésitez pas à rouvrir le ticket si cela se reproduit.',
-        'Intervention terminée : tout fonctionne normalement désormais.',
-        'Configuration rétablie, merci de confirmer que tout est en ordre de votre côté.',
-    ];
-
     private Generator $faker;
     private ?string $passwordHash = null;
 
@@ -94,17 +35,24 @@ class AppFixtures extends Fixture
         $this->faker->seed(2026);
     }
 
-    public function load(ObjectManager $manager): void
-    {
-        $now = new \DateTimeImmutable();
+    
+public function load(ObjectManager $manager): void
+{
+    // Delete all existing tickets and their comments
+    $tickets = $manager->getRepository(Ticket::class)->findAll();
 
-        $categories = $this->createCategories($manager);
-        $priorites = $this->createPriorites($manager);
-        [$agents, $users] = $this->createUsers($manager);
-        $this->createTickets($manager, $now, $categories, $priorites, $agents, $users);
+    foreach ($tickets as $ticket) {
 
-        $manager->flush();
+        foreach ($ticket->getCommentaires() as $commentaire) {
+            $manager->remove($commentaire);
+        }
+
+        $manager->remove($ticket);
     }
+
+    $manager->flush();
+}
+
 
     /** @return array<string, Categorie> indexées par nom */
     private function createCategories(ObjectManager $manager): array

@@ -1,0 +1,25 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Create Ticket{% endblock %}
+
+{% block body %}
+
+<h1>Create New Ticket</h1>
+
+{{ form_start(form) }}
+
+    {{ form_row(form.titre) }}
+    {{ form_row(form.description) }}
+    {{ form_row(form.categorie) }}
+    {{ form_row(form.priorite) }}
+
+    {{ form_row(form.submit) }}
+
+{{ form_end(form) }}
+
+<a href="{{ path('app_ticket_index') }}">
+    Back to tickets
+</a>
+
+{% endblock %}
