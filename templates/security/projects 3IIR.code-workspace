@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "../.."
+		},
+		{
+			"path": "../../../ticketflow"
+		},
+		{
+			"path": "../../../../../../xampp/htdocs/customer_portfolio"
+		}
+	],
+	"settings": {}
+}
